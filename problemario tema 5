@@ -1,0 +1,85 @@
+import math
+
+# ==========================================
+# 1. REGLA DEL TRAPECIO MÚLTIPLE
+# ==========================================
+def trapecio_multiple(f, a, b, n):
+    h = (b - a) / n
+    suma = f(a) + f(b)
+    for i in range(1, n):
+        suma += 2 * f(a + i * h)
+    return (h / 2) * suma
+
+# ==========================================
+# 2. REGLA DE SIMPSON 1/3 MÚLTIPLE
+# ==========================================
+def simpson_13(f, a, b, n):
+    if n % 2 != 0:
+        raise ValueError("n debe ser par para Simpson 1/3")
+    h = (b - a) / n
+    suma = f(a) + f(b)
+    for i in range(1, n):
+        coef = 4 if i % 2 != 0 else 2
+        suma += coef * f(a + i * h)
+    return (h / 3) * suma
+
+# ==========================================
+# 3. REGLA DE SIMPSON 3/8 (SIMPLE)
+# ==========================================
+def simpson_38(f, a, b):
+    h = (b - a) / 3
+    return (3 * h / 8) * (f(a) + 3*f(a + h) + 3*f(a + 2*h) + f(b))
+
+# ==========================================
+# MÉTODO EXTRA: CUADRATURA DE GAUSS (2 PUNTOS)
+# ==========================================
+def gauss_2_puntos(f, a, b):
+    # Cambio de variable de [a, b] a [-1, 1]
+    c1 = (b - a) / 2
+    c2 = (b + a) / 2
+    x1 = -1 / math.sqrt(3)
+    x2 = 1 / math.sqrt(3)
+    return c1 * (f(c1 * x1 + c2) + f(c1 * x2 + c2))
+
+# ==========================================
+# 4. DIFERENCIACIÓN NUMÉRICA (ESTÁNDAR Y ALTA EXACTITUD)
+# ==========================================
+def derivada_centrada_O2(f, x, h):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+def derivada_alta_exactitud_O4(f, x, h):
+    return (-f(x + 2*h) + 8*f(x + h) - 8*f(x - h) + f(x - 2*h)) / (12 * h)
+
+# ==========================================
+# 5. EXTRAPOLACIÓN DE RICHARDSON
+# ==========================================
+def richardson(f, x, h1):
+    h2 = h1 / 2
+    d1 = derivada_centrada_O2(f, x, h1)
+    d2 = derivada_centrada_O2(f, x, h2)
+    return (4/3) * d2 - (1/3) * d1
+
+# ==========================================
+# EJECUCIÓN DE CASOS DE PRUEBA (2 POR MÉTODO)
+# ==========================================
+if __name__ == "__main__":
+    print("--- 1. TRAPECIO MÚLTIPLE ---")
+    print("Prueba 1 (x^3 + 2x en [0,2], n=4):", trapecio_multiple(lambda x: x**3 + 2*x, 0, 2, 4))
+    print("Prueba 2 (x^2 en [0,3], n=6):", trapecio_multiple(lambda x: x**2, 0, 3, 6))
+
+    print("\n--- 2. SIMPSON 1/3 ---")
+    print("Prueba 1 (sin(x) en [0,pi], n=4):", simpson_13(math.sin, 0, math.pi, 4))
+    print("Prueba 2 (cos(x) en [0,pi/2], n=4):", simpson_13(math.cos, 0, math.pi/2, 4))
+
+    print("\n--- 3. SIMPSON 3/8 Y GAUSS ---")
+    print("Prueba 1 (e^x en [0,3]) - Simpson 3/8:", simpson_38(math.exp, 0, 3))
+    print("Prueba 1 (e^x en [0,3]) - Gauss 2 pts:", gauss_2_puntos(math.exp, 0, 3))
+    print("Prueba 2 (1/(1+x) en [0,1]) - Simpson 3/8:", simpson_38(lambda x: 1/(1+x), 0, 1))
+
+    print("\n--- 4. DIFERENCIACIÓN ALTA EXACTITUD ---")
+    print("Prueba 1 (ln(x) en x=2, h=0.1) O(h^4):", derivada_alta_exactitud_O4(math.log, 2, 0.1))
+    print("Prueba 2 (sin(x) en x=0.5, h=0.05) O(h^4):", derivada_alta_exactitud_O4(math.sin, 0.5, 0.05))
+
+    print("\n--- 5. EXTRAPOLACIÓN DE RICHARDSON ---")
+    print("Prueba 1 (x*e^x en x=1, h1=0.2):", richardson(lambda x: x*math.exp(x), 1, 0.2))
+    print("Prueba 2 (x^4 en x=2, h1=0.2):", richardson(lambda x: x**4, 2, 0.2))
