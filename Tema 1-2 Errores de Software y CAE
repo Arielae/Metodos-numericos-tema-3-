@@ -1,0 +1,42 @@
+try:
+    trabajo = 150
+    calor = 0
+    eficiencia = trabajo / calor
+except ZeroDivisionError as e:
+    print(f"Error de Software Detectado: {e} - Se asigna modo de falla seguro.")
+
+
+elementos = [500, 2000, 8000, 32000, 128000]
+esfuerzo_vm = [120.5, 145.2, 162.8, 168.1, 168.4]  # MPa
+
+for el, esf in zip(elementos, esfuerzo_vm):
+    print(f"Elementos: {el:6d} | Esfuerzo Von Mises: {esf:6.1f} MPa")
+
+print("Criterio: La solución converge a partir de 32,000 elementos (Error < 0.2%).")
+
+
+import math
+
+try:
+    ciclos = math.exp(1000)
+except OverflowError as e:
+    print(f"Error de Software: {e} - Carga fuera del rango de representación de la memoria.")
+
+
+tabla_map = [1.2, 1.5, 2.0, 2.8]
+index = 5
+
+try:
+    tiempo = tabla_map[index]
+except IndexError as e:
+    print(f"Error de Software: {e} - Índice fuera de la matriz de calibración.")
+
+
+lectura_can = "95.5 "  # Espacio accidental/tipo string
+
+try:
+    resultado = lectura_can + 10.0
+except TypeError as e:
+    print(f"Error de Software: {e} | Incompatibilidad de tipos. Se requiere cast explícito.")
+    resultado = float(lectura_can.strip()) + 10.0
+    print(f"Lectura corregida: {resultado}")
