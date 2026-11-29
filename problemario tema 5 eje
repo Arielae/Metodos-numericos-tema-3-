@@ -1,0 +1,100 @@
+def trapecio_multiple (f , a , b , n ) :
+2 h = ( b - a ) / n
+3 suma = f ( a ) + f ( b )
+4 for i in range (1 , n ) :
+5 suma += 2 * f ( a + i * h )
+6 return ( h / 2) * suma
+7
+8 # Caso de prueba 1 ( Ejercicio a mano ) : f ( x ) = x ^3 + 2 x en [0 , 2] , n = 4
+9 res1 = trapecio_multiple ( lambda x : x **3 + 2* x , 0 , 2 , 4)
+10 print ( f " Caso 1 -> Resultado : { res1 :.6 f } | Error real : { abs (8 - res1 ) :.6 f } "
+)
+11
+12 # Caso de prueba 2: f ( x ) = x ^2 en [0 , 3] , n = 6 ( Valor exacto = 9.0)
+13 res2 = trapecio_multiple ( lambda x : x **2 , 0 , 3 , 6)
+14 print ( f " Caso 2 -> Resultado : { res2 :.6 f } | Error real : { abs (9 - res2 ) :.6 f } "
+)
+
+
+import math
+2
+3 def simpson_13 (f , a , b , n ) :
+4 if n % 2 != 0:
+5 raise ValueError ( " El numero de intervalos n debe ser par . " )
+6 h = ( b - a ) / n
+7 suma = f ( a ) + f ( b )
+8 for i in range (1 , n ) :
+9 coef = 4 if i % 2 != 0 else 2
+10 suma += coef * f ( a + i * h )
+11 return ( h / 3) * suma
+12
+13 # Caso de prueba 1: sin ( x ) en [0 , pi ] , n = 4 ( Exacto = 2.0)
+14 res1 = simpson_13 ( math . sin , 0 , math . pi , 4)
+15 print ( f " Caso 1 -> Resultado : { res1 :.6 f } | Error real : { abs (2.0 - res1 ) :.6 f
+} " )
+16
+17 # Caso de prueba 2: cos ( x ) en [0 , pi /2] , n = 4 ( Exacto = 1.0)
+18 res2 = simpson_13 ( math . cos , 0 , math . pi /2 , 4)
+19 print ( f " Caso 2 -> Resultado : { res2 :.6 f } | Error real : { abs (1.0 - res2 ) :.6 f
+} " )
+
+ import math
+2
+3 def simpson_38 (f , a , b ) :
+4 h = ( b - a ) / 3
+5 return (3 * h / 8) * ( f ( a ) + 3* f ( a + h ) + 3* f ( a + 2* h ) + f ( b ) )
+6
+7 def gauss_2_puntos (f , a , b ) :
+8 c1 = ( b - a ) / 2
+9 c2 = ( b + a ) / 2
+10 x1 = -1 / math . sqrt (3)
+11 x2 = 1 / math . sqrt (3)
+12 return c1 * ( f ( c1 * x1 + c2 ) + f ( c1 * x2 + c2 ) )
+13
+14 # Caso de prueba 1: e ^ x en [0 , 3] ( Exacto = 19.085537)
+15 print ( " Caso 1 Simpson 3/8: " , round ( simpson_38 ( math . exp , 0 , 3) , 6) )
+16 print ( " Caso 1 Gauss 2 pts : " , round ( gauss_2_puntos ( math . exp , 0 , 3) , 6) )
+17
+18 # Caso de prueba 2: 1/(1+ x ) en [0 , 1] ( Exacto = ln (2) = 0.693147)
+19 f2 = lambda x : 1 / (1 + x )
+20 print ( " Caso 2 Simpson 3/8: " , round ( simpson_38 ( f2 , 0 , 1) , 6) )
+21 print ( " Caso 2 Gauss 2 pts : " , round ( gauss_2_puntos ( f2 , 0 , 1) , 6) )
+
+
+ import math
+2
+3 def derivada_O2 (f , x , h ) :
+4 return ( f ( x + h ) - f ( x - h ) ) / (2 * h )
+5
+6 def derivada_alta_exactitud_O4 (f , x , h ) :
+7 return ( - f ( x + 2* h ) + 8* f ( x + h ) - 8* f ( x - h ) + f ( x - 2* h ) ) / (12 * h )
+8
+9 # Caso de prueba 1: ln ( x ) en x = 2 , h = 0.1 ( Exacto = 0.5)
+10 print ( " Caso 1 O ( h ^2) : " , round ( derivada_O2 ( math . log , 2 , 0.1) , 6) )
+11 print ( " Caso 1 O ( h ^4) : " , round ( derivada_alta_exactitud_O4 ( math . log , 2 , 0.1)
+, 6) )
+12
+13 # Caso de prueba 2: sin ( x ) en x = 0.5 , h = 0.05 ( Exacto = cos (0.5) =
+0.877583)
+14 print ( " Caso 2 O ( h ^2) : " , round ( derivada_O2 ( math . sin , 0.5 , 0.05) , 6) )
+15 print ( " Caso 2 O ( h ^4) : " , round ( derivada_alta_exactitud_O4 ( math . sin , 0.5 ,
+0.05) , 6) )
+
+
+
+1 import math
+2
+3 def richardson (f , x , h1 ) :
+4 h2 = h1 / 2
+5 d1 = ( f ( x + h1 ) - f ( x - h1 ) ) / (2 * h1 )
+6 d2 = ( f ( x + h2 ) - f ( x - h2 ) ) / (2 * h2 )
+7 return (4/3) * d2 - (1/3) * d1
+8
+9 # Caso de prueba 1: x * e ^ x en x = 1 , h1 = 0.2 ( Exacto = 2* e = 5.436564)
+10 res1 = richardson ( lambda x : x * math . exp ( x ) , 1 , 0.2)
+11 print ( f " Caso 1 -> Richardson : { res1 :.6 f } | Error : { abs (2* math . e - res1 ) :.6
+f } " )
+12
+13 # Caso de prueba 2: x ^4 en x = 2 , h1 = 0.2 ( Exacto = 4*(2^3) = 32.0)
+14 res2 = richardson ( lambda x : x **4 , 2 , 0.2)
+15 print ( f " Caso 2 -> Richardson : { res2 :.6 f } | Error : { abs (32.0 - res2 ) :.6 f } " )
