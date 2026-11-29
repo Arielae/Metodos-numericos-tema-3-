@@ -1,0 +1,162 @@
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [[8.0, -1.0, -1.0], [-2.0, 10.0, -1.0], [-1.0, -2.0, 6.0]]
+b = [600.0, 700.0, 900.0]
+
+res, it = gauss_seidel(A, b)
+print(f"Resultado E3.1 en {it} iteraciones:", res)
+
+
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [[5.0, -1.0, 0.0], [-1.0, 4.0, -1.0], [0.0, -1.0, 3.0]]
+b = [48.0, 24.0, 12.0]
+
+res, it = gauss_seidel(A, b)
+print(f"Resultado E3.2 en {it} iteraciones:", res)
+
+
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [[5.0, -1.0, 0.0], [-1.0, 4.0, -1.0], [0.0, -1.0, 3.0]]
+b = [48.0, 24.0, 12.0]
+
+res, it = gauss_seidel(A, b)
+print(f"Resultado E3.2 en {it} iteraciones:", res)
+
+
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [
+    [10.0, -1.0, 2.0, 0.0],
+    [-1.0, 11.0, -1.0, 3.0],
+    [2.0, -1.0, 10.0, -1.0],
+    [0.0, 3.0, -1.0, 8.0],
+]
+b = [6.0, 25.0, -11.0, 15.0]
+
+res, it = gauss_seidel(A, b)
+print(f"Resultado E3.3 en {it} iteraciones:", res)
+
+
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [[1.0, 5.0, 2.0], [8.0, 1.0, 1.0], [2.0, 1.0, 9.0]]
+b = [10.0, 20.0, 30.0]
+
+res, it = gauss_seidel(A, b, max_iter=100)
+print(
+    f"Resultado E3.4 (Alcanzó {it} iteraciones sin convergencia precisa):",
+    res,
+)
+
+
+def gauss_seidel(A, b, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = [0.0] * n  # Vector inicial
+
+    for it in range(max_iter):
+        x_old = x[:]
+        for i in range(n):
+            s1 = sum(A[i][j] * x[j] for j in range(i))
+            s2 = sum(A[i][j] * x_old[j] for j in range(i + 1, n))
+            if abs(A[i][i]) < 1e-12:
+                return None  # Cero en diagonal
+            x[i] = (b[i] - s1 - s2) / A[i][i]
+
+        # Criterio de convergencia (norma del error)
+        error = max(abs(x[i] - x_old[i]) for i in range(n))
+        if error < tol:
+            return x, it + 1
+
+    return x, max_iter  # No convergió completamente o alcanzó máx. iteraciones
+A = [[0.0, 4.0], [2.0, 3.0]]
+b = [8.0, 9.0]
+
+res = gauss_seidel(A, b)
+print("Resultado E3.5:", res)
