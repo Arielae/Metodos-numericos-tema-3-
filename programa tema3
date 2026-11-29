@@ -1,0 +1,134 @@
+import sys
+import subprocess
+
+# Validación e instalación automática de numpy si no está instalado
+try:
+    import numpy as np
+except ModuleNotFoundError:
+    print("Instalando dependencia necesaria 'numpy'...")
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "numpy"])
+    import numpy as np
+
+# Estilos e impresiones de color mediante Códigos ANSI
+CYAN = "\033[96m"
+GREEN = "\033[92m"
+YELLOW = "\033[93m"
+RED = "\033[91m"
+BOLD = "\033[1m"
+RESET = "\033[0m"
+
+def encabezado():
+    print(f"{CYAN}╔══════════════════════════════════════════════════════════════════════════════╗{RESET}")
+    print(f"{CYAN}║ {BOLD}      SISTEMA DE MÉTODOS NUMÉRICOS - ING. EN SISTEMAS AUTOMOTRICES      {RESET}{CYAN} ║{RESET}")
+    print(f"{CYAN}║ {YELLOW}             TEMA 3: SOLUCIÓN DE ECUACIONES LINEALES (GAUSS-SEIDEL)         {RESET}{CYAN}║{RESET}")
+    print(f"{CYAN}╚══════════════════════════════════════════════════════════════════════════════╝{RESET}")
+
+def mostrar_menu():
+    encabezado()
+    print(f"\n{BOLD} [ MENÚ PRINCIPAL ]{RESET}\n")
+    print(f"  {CYAN}[1]{RESET} Caso Práctico: Balance Térmico en Cilindros de Motor (MCI)")
+    print(f"  {CYAN}[2]{RESET} Ingresar Sistema Personalizado (Chasis, Suspensión, etc.)")
+    print(f"  {CYAN}[3]{RESET} Ver Posibilidades y Limitaciones del Método")
+    print(f"  {CYAN}[4]{RESET} Salir del Programa")
+    print(f"\n{CYAN}──────────────────────────────────────────────────────────────────────────────{RESET}")
+
+def es_diagonalmente_dominante(A):
+    n = len(A)
+    for i in range(n):
+        suma = sum(abs(A[i][j]) for j in range(n) if i != j)
+        if abs(A[i][i]) <= suma:
+            return False
+    return True
+
+def gauss_seidel_automotriz(A, b, x0=None, tol=1e-5, max_iter=100):
+    n = len(A)
+    x = np.zeros(n) if x0 is None else np.array(x0, dtype=float)
+    
+    if not es_diagonalmente_dominante(A):
+        print(f"\n{YELLOW}┌─ [ ADVERTENCIA DE DIAGNÓSTICO ] ──────────────────────────────────────────┐{RESET}")
+        print(f"{YELLOW}│ La matriz no es estrictamente dominante por diagonal.                     │{RESET}")
+        print(f"{YELLOW}│ Existe riesgo de divergencia o lenta convergencia en el cálculo.          │{RESET}")
+        print(f"{YELLOW}└───────────────────────────────────────────────────────────────────────────┘{RESET}\n")
+
+    # Encabezado de la tabla de resultados
+    print(f"\n{BOLD}{CYAN}┌───────────┬──────────────┬──────────────┬──────────────┬──────────────────┐{RESET}")
+    print(f"{BOLD}{CYAN}│ Iteración │    T1 (°C)   │    T2 (°C)   │    T3 (°C)   │  Error Relativo  │{RESET}")
+    print(f"{BOLD}{CYAN}├───────────┼──────────────┼──────────────┼──────────────┼──────────────────┤{RESET}")
+    
+    for k in range(1, max_iter + 1):
+        x_old = np.copy(x)
+        for i in range(n):
+            suma = sum(A[i][j] * x[j] for j in range(n) if j != i)
+            x[i] = (b[i] - suma) / A[i][i]
+        
+        error = np.linalg.norm(x - x_old, ord=np.inf)
+        print(f"│ {k:^9} │ {x[0]:^12.4f} │ {x[1]:^12.4f} │ {x[2]:^12.4f} │ {error:^16.6f} │")
+        
+        if error < tol:
+            print(f"{CYAN}└───────────┴──────────────┴──────────────┴──────────────┴──────────────────┘{RESET}")
+            print(f"\n{GREEN}✔ Estado: Convergencia alcanzada con éxito en {k} iteraciones.{RESET}")
+            return x
+            
+    print(f"{CYAN}└───────────┴──────────────┴──────────────┴──────────────┴──────────────────┘{RESET}")
+    print(f"\n{RED}❌ Estado: No se alcanzó la convergencia dentro del límite de iteraciones.{RESET}")
+    return x
+
+def main():
+    while True:
+        mostrar_menu()
+        opcion = input(f"{BOLD}Seleccione una opción (1-4): {RESET}").strip()
+        
+        if opcion == "1":
+            print(f"\n{BOLD}{YELLOW}>>> CASO AUTOMOTRIZ: Balance Térmico en Cilindros de Motor (3 Nodos){RESET}")
+            A = np.array([[8.0, -2.0, -1.0],
+                          [-1.0, 9.0, -2.0],
+                          [-2.0, -2.0, 10.0]])
+            b = np.array([450.0, 540.0, 360.0])
+            
+            solucion = gauss_seidel_automotriz(A, b)
+            
+            print(f"\n{BOLD}┌── [ RESULTADOS FINALES DE TEMPERATURA ] ──────────────────────────────────┐{RESET}")
+            for idx, val in enumerate(solucion, 1):
+                print(f"│  nodo Cilindro {idx} (T{idx}) = {GREEN}{val:6.2f} °C{RESET}                                      │")
+            print(f"└───────────────────────────────────────────────────────────────────────────┘")
+            input(f"\n{CYAN}Presione ENTER para regresar al menú principal...{RESET}")
+            
+        elif opcion == "2":
+            try:
+                print(f"\n{BOLD}{YELLOW}>>> CAPTURA DE SISTEMA PERSONALIZADO{RESET}")
+                n = int(input("Ingrese el número de ecuaciones/nodos (ej. 3): "))
+                print("\nIngrese la matriz de coeficientes A por filas (valores separados por espacio):")
+                A = []
+                for i in range(n):
+                    fila = list(map(float, input(f" Fila {i+1}: ").split()))
+                    A.append(fila)
+                A = np.array(A)
+                
+                print("\nIngrese el vector de términos independientes b (separados por espacio):")
+                b = np.array(list(map(float, input(" Vector b: ").split())))
+                
+                gauss_seidel_automotriz(A, b)
+            except Exception as e:
+                print(f"\n{RED}Error en el formato de entrada: {e}{RESET}")
+            input(f"\n{CYAN}Presione ENTER para regresar al menú principal...{RESET}")
+            
+        elif opcion == "3":
+            print(f"\n{BOLD}{YELLOW}┌── [ POSIBILIDADES Y LIMITACIONES EN ING. AUTOMOTRIZ ] ────────────────────┐{RESET}")
+            print(f"│ {BOLD}Posibilidades:{RESET}                                                             │")
+            print(f"│  • Eficiente para mallas térmicas y cálculo de esfuerzos en chasis.       │")
+            print(f"│  • Uso optimizado de memoria en ECUs o computadoras de diagnóstico.       │")
+            print(f"│                                                                           │")
+            print(f"│ {BOLD}Limitaciones:{RESET}                                                              │")
+            print(f"│  • Diverge si la matriz no cumple dominancia diagonal estricta.           │")
+            print(f"│  • Lenta convergencia si los materiales tienen alta disparidad térmica.   │")
+            print(f"└───────────────────────────────────────────────────────────────────────────┘")
+            input(f"\n{CYAN}Presione ENTER para regresar al menú principal...{RESET}")
+            
+        elif opcion == "4":
+            print(f"\n{GREEN}Saliendo del sistema informático automotriz. ¡Hasta pronto!{RESET}\n")
+            break
+        else:
+            print(f"\n{RED}Opción no válida. Por favor, seleccione un número entre 1 y 4.{RESET}\n")
+
+if __name__ == "__main__":
+    main()
