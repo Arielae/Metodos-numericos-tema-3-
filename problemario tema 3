@@ -1,0 +1,84 @@
+
+import numpy as np
+
+def eliminacion_gaussiana(A_input, b_input):
+    """
+    Resuelve Ax = b mediante eliminación gaussiana
+    con pivoteo parcial.
+    """
+    A = np.array(A_input, dtype=float, copy=True)
+    b = np.array(b_input, dtype=float, copy=True)
+
+    # Validar dimensiones
+    if A.ndim != 2 or b.ndim != 1:
+        raise ValueError("A debe ser una matriz y b un vector.")
+
+    n, m = A.shape
+
+    if n != m:
+        raise ValueError("La matriz A debe ser cuadrada.")
+
+    if len(b) != n:
+        raise ValueError("Las dimensiones de A y b no coinciden.")
+
+    # 1. Eliminación hacia adelante
+    for i in range(n):
+
+        # Pivoteo parcial
+        max_idx = i + np.argmax(np.abs(A[i:, i]))
+
+        if abs(A[max_idx, i]) < 1e-12:
+            raise ValueError(
+                "El sistema es singular o no tiene solución única."
+            )
+
+        # Intercambiar filas
+        A[[i, max_idx]] = A[[max_idx, i]]
+        b[[i, max_idx]] = b[[max_idx, i]]
+
+        # Eliminar las variables debajo del pivote
+        for j in range(i + 1, n):
+            factor = A[j, i] / A[i, i]
+
+            A[j, i:] -= factor * A[i, i:]
+            b[j] -= factor * b[i]
+
+    # 2. Sustitución hacia atrás
+    x = np.zeros(n)
+
+    for i in range(n - 1, -1, -1):
+
+        if abs(A[i, i]) < 1e-12:
+            raise ValueError("No se puede dividir entre cero.")
+
+        suma = np.dot(A[i, i + 1:], x[i + 1:])
+
+        x[i] = (b[i] - suma) / A[i, i]
+
+    return x
+
+
+# ==========================================
+# PRUEBA DEL MÉTODO (Ejemplo 1.1)
+# ==========================================
+if __name__ == "__main__":
+
+    A = np.array([
+        [ 2,  1, -1],
+        [-3, -1,  2],
+        [-2,  1,  2]
+    ])
+
+    b = np.array([8, -11, -3])
+
+    try:
+        sol = eliminacion_gaussiana(A, b)
+
+        print("Solución (Eliminación Gaussiana):")
+        print(sol)
+
+        print("\nComprobación Ax = b:")
+        print(np.dot(A, sol))
+
+    except ValueError as e:
+        print("ERROR:", e)
