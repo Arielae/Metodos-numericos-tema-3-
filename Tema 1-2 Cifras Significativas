@@ -1,0 +1,14 @@
+fuerza = 12.34
+dist = 5.2
+trabajo = fuerza * dist
+print(f"Resultado Bruto: {trabajo} | Redondeado a 2 CS: {trabajo:.0f}")
+
+
+m1 = 1500.5
+m2 = 0.035
+total = m1 + m2
+print(f"Masa Total: {total:.1f}g (Ajustado a la menor precisión decimal)")
+
+
+p = 101325
+print(f"En Notación Científica (3 CS): {p:.2e} Pa")
