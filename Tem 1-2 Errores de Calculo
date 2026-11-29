@@ -1,0 +1,29 @@
+p_real = 32.5
+p_medida = 31.8
+e_abs = abs(p_real - p_medida)
+e_rel = (e_abs / p_real) * 100
+print(f"Error Absoluto: {e_abs:.2f} PSI | Error Relativo: {e_rel:.2f}%")
+
+
+f_real, f_med = 250.0, 246.2
+e_abs = abs(f_real - f_med)
+e_rel = (e_abs / f_real) * 100
+print(f"E_a: {e_abs:.2f} cm3/min | E_r: {e_rel:.2f}%")
+
+
+rpm_real, rpm_med = 6245, 6200
+e_abs = abs(rpm_real - rpm_med)
+e_rel = (e_abs / rpm_real) * 100
+print(f"E_a: {e_abs:.2f} RPM | E_r: {e_rel:.2f}%")
+
+
+t_real, t_med = 320.0, 315.0
+e_abs = abs(t_real - t_med)
+e_rel = (e_abs / t_real) * 100
+print(f"E_a: {e_abs:.2f} Nm | E_r: {e_rel:.2f}%")
+
+
+temp_real, temp_med = 92.0, 94.3
+e_abs = abs(temp_real - temp_med)
+e_rel = (e_abs / temp_real) * 100
+print(f"E_a: {e_abs:.2f} °C | E_r: {e_rel:.2f}%")
