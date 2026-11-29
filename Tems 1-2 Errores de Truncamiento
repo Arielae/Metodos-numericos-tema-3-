@@ -1,0 +1,36 @@
+import math
+
+x = 0.5
+exacto = math.exp(x)
+truncado = 1 + x + (x**2) / 2
+print(f"Truncamiento error: {abs(exacto - truncado):.6f}")
+
+
+import math
+
+x = 0.2
+exacto = math.sin(x)
+truncado = x - (x**3) / 6
+print(f"Error por Truncamiento: {abs(exacto - truncado):.8f}")
+
+
+t, h = 2.0, 0.1
+v = lambda t: t**3
+der_exacta = 3 * (t**2)
+der_num = (v(t + h) - v(t)) / h
+print(f"Aceleración Exacta: {der_exacta:.4f} | Numérica: {der_num:.4f} | Error: {abs(der_exacta - der_num):.4f}")
+
+
+import math
+
+x = 0.4
+exacto = math.cos(x)
+trunc = 1 - (x**2) / 2 + (x**4) / 24
+print(f"Error de truncamiento: {abs(exacto - trunc):.8f}")
+
+
+f = lambda x: x**2
+a, b = 0, 2
+exacto = 8 / 3
+trapecio = (b - a) * (f(a) + f(b)) / 2
+print(f"Integración Exacta: {exacto:.4f} | Trapecio: {trapecio:.4f} | Error: {abs(exacto - trapecio):.4f}")
