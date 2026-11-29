@@ -1,0 +1,13 @@
+#include <iostream>
+#include <iomanip>
+
+int main() {
+    float vel_float = 0.0000001f;
+    double vel_double = 0.0000001;
+
+    std::cout << std::setprecision(10);
+    std::cout << "Precision Float: " << vel_float << std::endl;
+    std::cout << "Precision Double: " << vel_double << std::endl;
+
+    return 0;
+}
